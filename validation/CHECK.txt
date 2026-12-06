@@ -1,0 +1,37 @@
+﻿File: H743_FC.kicad_pcb
+Saved: 2026-11-26 00:10:52
+Board: 36.00 x 36.00 mm
+
+== cap: 66/68 pass
+   FAIL C306->L301.2       3.40 (limit 3) cap B / L301 B
+   FAIL C503->U502.21      1.53 (limit 1) cap F / U502 F
+== net: 11/34 pass
+   FAIL /M3                19.0 (limit 15) 
+   FAIL /M4                21.5 (limit 15) 
+   FAIL /M5                21.0 (limit 15) 
+   FAIL /M6                24.5 (limit 15) 
+   FAIL /M1                23.8 (limit 15) 
+   FAIL /M2                26.3 (limit 15) 
+   FAIL /UART7_RX          18.8 (limit 15) 
+   FAIL /UART7_TX          20.3 (limit 15) 
+   FAIL /OSD_CS            21.9 (limit 12) 
+   FAIL /SPI2_MISO         27.2 (limit 12) 
+   FAIL /M7                17.2 (limit 15) 
+   FAIL /UART6_TX          37.6 (limit 15) 
+   FAIL /UART6_RX          37.1 (limit 15) 
+   FAIL /UART1_TX          29.4 (limit 15) 
+   FAIL /UART1_RX          31.9 (limit 15) 
+   FAIL /USB_DM            35.0 (limit 12) 
+   FAIL /USB_DP            36.0 (limit 12) 
+   FAIL /FLASH_CS          21.8 (limit 12) 
+   FAIL /UART2_TX          21.5 (limit 15) 
+   FAIL /UART2_RX          24.0 (limit 15) 
+   FAIL /SPI3_MISO         16.2 (limit 12) 
+   FAIL /UART4_RX          35.7 (limit 15) 
+   FAIL /UART4_TX          35.2 (limit 15) 
+== buck: 2/2 pass
+== imu: 2/2 pass
+== keepout: 20/20 pass
+
+TOTAL: 101/126 pass, 25 fail
+CSV: validation/CHECK.csv

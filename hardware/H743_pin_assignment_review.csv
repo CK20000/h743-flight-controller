@@ -1,0 +1,101 @@
+﻿LQFP100 pad,MCU pin,Function,Net name (Matek/SD build),Peripheral / timer / DMA,Notes / alternate population
+1,PE2,Unallocated,NC,None,former EXT_CS2
+2,PE3,Unallocated,NC,None,original status LED0; no timer output
+3,PE4,Status LED 1,LED1,GPIO or TIM15_CH1N AF4; TIM15_CH1 DMAMUX1 request 105,Matek pin. N output uses the CH1 compare register/request.
+4,PE5,Unallocated,NC,None,former S11
+5,PE6,Unallocated,NC,None,former S12
+6,VBAT,Backup domain supply,3V3_MCU,VBAT domain,Not the LiPo battery. No independent RTC backup specified.
+7,PC13,IMU2 chip select,IMU2_CS,GPIO output,BF gyro 2 / ArduPilot IMU3_CS site; custom BMI270 SPI device declaration required.
+8,PC14,LSE input (DNP),LSE_IN,RCC_OSC32_IN,No LSE in default build. PC15 must be freed before fitting LSE crystal/load caps.
+9,PC15,IMU1 chip select,IMU1_CS,GPIO output,Default Matek CS. Mutually exclusive with RCC_OSC32_OUT. Use an isolated alternate CS route if LSE fitted.
+10,VSS,Digital return,GND,Power,Solid ground return.
+11,VDD,Digital supply,3V3_MCU,Power,100 nF at each physical VDD; add rail bulk.
+12,PH0,8 MHz HSE input,HSE_IN,RCC_OSC_IN,Use selected crystal CL and actual stray estimate.
+13,PH1,8 MHz HSE output,HSE_OUT,RCC_OSC_OUT,Use selected crystal CL and actual stray estimate.
+14,NRST,Reset,NRST,Reset,"SWD pin, pushbutton to ground, 100 nF."
+15,PC0,Battery voltage,VBAT_ADC,ADC1_INP10,Matek primary battery input.
+16,PC1,ESC current input,CURR_ADC,ADC1_INP11,Matek primary battery input.
+17,PC2_C,Unallocated,NC,None,unused
+18,PC3_C,Unallocated,NC,None,unused
+19,VSSA,Analog return,GND,Power,Common ground; local return for analog decoupling.
+20,VREF+,ADC reference,3V3_A,ADC reference,Feed filtered supply; separate local reference decoupling.
+21,VDDA,Analog supply,3V3_A,Power,From ferrite-filtered 3V3_MCU.
+22,PA0,Motor 3,M3,TIM5_CH1 AF2; DMAMUX1 request 55,BF target DMA option 2; timer update DMA also available. Physical output S3.
+23,PA1,Motor 4,M4,TIM5_CH2 AF2; DMAMUX1 request 56,BF target DMA option 3; timer update DMA also available. Physical output S4.
+24,PA2,Motor 5,M5,TIM5_CH3 AF2; DMAMUX1 request 57,BF target DMA option 4; timer update DMA also available. Physical output S5.
+25,PA3,Motor 6,M6,TIM5_CH4 AF2; DMAMUX1 request 58,BF target DMA option 5; timer update DMA also available. Physical output S6.
+26,VSS,Digital return,GND,Power,Solid ground return.
+27,VDD,Digital supply,3V3_MCU,Power,100 nF at each physical VDD; add rail bulk.
+28,PA4,Unallocated,NC,None,former VBAT2 ADC
+29,PA5,ICM-42688-P,SPI1_SCK,SPI1_SCK AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+30,PA6,ICM-42688-P,SPI1_MISO,SPI1_MISO AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+31,PA7,Optional heater PWM (DNP),IMU_HEAT_PWM,TIM14_CH1 AF9,Former BATT2 current ADC. No per-channel DMA needed for heater; independent timer from motor and LED outputs.
+32,PC4,Unallocated,NC,None,former airspeed ADC
+33,PC5,Unallocated,NC,None,former RSSI ADC
+34,PB0,Motor 1,M1,"TIM3_CH3 AF2; DMAMUX1 request 25 (BF/iNav); AP: TIM8_CH2N AF3, CH2 request 48",BF target DMA option 0; timer update DMA also available. Physical output S1.
+35,PB1,Motor 2,M2,"TIM3_CH4 AF2; DMAMUX1 request 26 (BF/iNav); AP: TIM8_CH3N AF3, CH3 request 49",BF target DMA option 1; timer update DMA also available. Physical output S2.
+36,PB2,IMU1 data ready,IMU1_INT,GPIO EXTI2,Betaflight gyro 1; keep distinct from gyro 2 EXTI line.
+37,PE7,Serial port 7,UART7_RX,UART7_RX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+38,PE8,Serial port 7,UART7_TX,UART7_TX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+39,PE9,Unallocated,NC,None,former UART7 RTS
+40,PE10,Unallocated,NC,None,former UART7 CTS
+41,PE11,Spare / candidate alternate IMU1 CS,NC (default),GPIO output (alternate),ArduPilot legacy IMU2_CS site. Available because BMI270 is on PC13. Select this route instead of PC15 only in LSE build.
+42,PE12,BMI270,SPI4_SCK,SPI4_SCK AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+43,PE13,BMI270,SPI4_MISO,SPI4_MISO AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+44,PE14,BMI270,SPI4_MOSI,SPI4_MOSI AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+45,PE15,IMU2 data ready,IMU2_INT,GPIO EXTI15,Betaflight gyro 2; not EXTI2.
+46,PB10,Two barometers,I2C2_SCL,I2C2_SCL AF4,Open drain; propose DPS310 0x76 and BMP388 0x77. Select 0x77 explicitly in targets that default BMP388 to 0x76.
+47,PB11,Two barometers,I2C2_SDA,I2C2_SDA AF4,Open drain; propose DPS310 0x76 and BMP388 0x77. Select 0x77 explicitly in targets that default BMP388 to 0x76.
+48,VCAP,Internal regulator capacitor,VCAP1,Core regulator output,Dedicated 2.2 uF low-ESR ceramic to ground; no external loads.
+49,VSS,Digital return,GND,Power,Solid ground return.
+50,VDD,Digital supply,3V3_MCU,Power,100 nF at each physical VDD; add rail bulk.
+51,PB12,OSD chip select,OSD_CS,GPIO output,Preserve target MAX7456 CS.
+52,PB13,AT7456E,SPI2_SCK,SPI2_SCK AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+53,PB14,AT7456E,SPI2_MISO,SPI2_MISO AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+54,PB15,AT7456E,SPI2_MOSI,SPI2_MOSI AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+55,PD8,Serial port 3,UART3_TX,USART3_TX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+56,PD9,Serial port 3,UART3_RX,USART3_RX AF7,Proposed ESC_TLM through a selection link; never drive together with UART3 peripheral TX.
+57,PD10,VTX rail enable,PINIO1,GPIO output,Default off via external bias; level shift to PMOS gate.
+58,PD11,Unallocated,NC,None,former PINIO2
+59,PD12,Motor 7,M7,TIM4_CH1 AF2; DMAMUX1 request 29,BF target DMA option 6; timer update DMA also available. Physical output S7.
+60,PD13,Motor 8,M8,TIM4_CH2 AF2; DMAMUX1 request 30,BF target DMA option 7; timer update DMA also available. Physical output S8.
+61,PD14,Status LED 0 (proposed move),LED0,GPIO or TIM4_CH3 AF2; DMAMUX1 request 31,"Replaces PE3, which has no timer output. Prefer simple GPIO; TIM4 period shared with motors 7/8."
+62,PD15,Unallocated,NC,None,former S10
+63,PC6,Serial port 6,UART6_TX,USART6_TX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+64,PC7,Serial port 6,UART6_RX,USART6_RX AF7,ArduPilot defaults to timer RC input; ALT(1) enables USART6_RX.
+65,PC8,Optional microSD (DNP),SDMMC1_D0,SDMMC1_D0 AF12,Standard 4-bit SDMMC1.
+66,PC9,Optional microSD (DNP),SDMMC1_D1,SDMMC1_D1 AF12,Standard 4-bit SDMMC1.
+67,PA8,Addressable LED data,LED_STRIP,TIM1_CH1 AF1; DMAMUX1 request 11,"BF DMA option 8, iNav option 9. Buffer to 5 V for 5 V WS2812."
+68,PA9,Serial port 1,UART1_TX,USART1_TX AF7,Occupied by USART1_TX; do not use as OTG_FS VBUS sense on this map.
+69,PA10,Serial port 1,UART1_RX,USART1_RX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+70,PA11,USB-C D-,USB_DM,OTG_FS_DM AF10,Matek USB FS device map.
+71,PA12,USB-C D+,USB_DP,OTG_FS_DP AF10,Matek USB FS device map.
+72,PA13,Debug data,SWDIO,SYS_JTMS/SWDIO AF0,Retain SWD; full JTAG not available with SPI3 and buzzer.
+73,VCAP,Internal regulator capacitor,VCAP2,Core regulator output,Dedicated 2.2 uF low-ESR ceramic to ground; no external loads.
+74,VSS,Digital return,GND,Power,Solid ground return.
+75,VDD,Digital supply,3V3_MCU,Power,100 nF at each physical VDD; add rail bulk.
+76,PA14,Debug clock,SWCLK,SYS_JTCK/SWCLK AF0,Connect to SWD header.
+77,PA15,Buzzer driver,BUZZER,TIM2_CH1 AF1,Use pin polarity to suit actual low-side driver; do not blindly inherit target inversion.
+78,PC10,Optional microSD (DNP),SDMMC1_D2,SDMMC1_D2 AF12,Standard 4-bit SDMMC1.
+79,PC11,Optional microSD (DNP),SDMMC1_D3,SDMMC1_D3 AF12,Standard 4-bit SDMMC1.
+80,PC12,Optional microSD (DNP),SDMMC1_CK,SDMMC1_CK AF12,ALT UART5_TX AF8; mutually exclusive with SD clock. Use selection links.
+81,PD0,CAN transceiver,FDCAN1_RX,CAN1_RX AF9,FDCAN1; use 3.3 V-compatible logic interface.
+82,PD1,CAN transceiver,FDCAN1_TX,CAN1_TX AF9,FDCAN1; use 3.3 V-compatible logic interface.
+83,PD2,Optional microSD (DNP),SDMMC1_CMD,SDMMC1_CMD AF12,ALT UART5_RX AF8; mutually exclusive with SD command. Use selection links.
+84,PD3,CAN standby,CAN_STB,GPIO output,Matek CAN1_SILENT pin; use standby polarity for selected transceiver.
+85,PD4,NAND chip select,FLASH_CS,GPIO output,Former SPI3 EXT_CS1; replace external-device declaration for this board.
+86,PD5,Serial port 2,UART2_TX,USART2_TX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+87,PD6,Serial port 2,UART2_RX,USART2_RX AF7,3.3 V signaling. Connector rail is not I/O voltage.
+88,PD7,ICM-42688-P,SPI1_MOSI,SPI1_MOSI AF5,"MCU is SPI controller; MISO is input, MOSI is output."
+89,PB3,W25N01GV on former external SPI,SPI3_SCK,SPI3_SCK AF6,"MCU is SPI controller; MISO is input, MOSI is output."
+90,PB4,W25N01GV on former external SPI,SPI3_MISO,SPI3_MISO AF6,"MCU is SPI controller; MISO is input, MOSI is output."
+91,PB5,W25N01GV on former external SPI,SPI3_MOSI,SPI3_MOSI AF7,"MCU is SPI controller; MISO is input, MOSI is output."
+92,PB6,External I2C + optional IST8310,I2C1_SCL,I2C1_SCL AF4,Open drain; 3.3 V bus.
+93,PB7,External I2C + optional IST8310,I2C1_SDA,I2C1_SDA AF4,Open drain; 3.3 V bus.
+94,BOOT0,Boot mode,BOOT0,Boot strap,10 k pulldown and pushbutton to 3V3_MCU.
+95,PB8,Serial port 4,UART4_RX,UART4_RX AF8,3.3 V signaling. Connector rail is not I/O voltage.
+96,PB9,Serial port 4,UART4_TX,UART4_TX AF8,3.3 V signaling. Connector rail is not I/O voltage.
+97,PE0,Serial port 8,UART8_RX,UART8_RX AF8,3.3 V signaling. Connector rail is not I/O voltage.
+98,PE1,Serial port 8,UART8_TX,UART8_TX AF8,3.3 V signaling. Connector rail is not I/O voltage.
+99,VSS,Digital return,GND,Power,Solid ground return.
+100,VDD,Digital supply,3V3_MCU,Power,100 nF at each physical VDD; add rail bulk.
