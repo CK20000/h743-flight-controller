@@ -11,7 +11,7 @@ A 36 x 36 mm, 8-layer flight controller built around an STM32H743, designed in K
 - STM32H743 MCU, with redundant IMUs (ICM-42688-P and BMI270) and two barometers.
 - Two buck converters: 5 V, and 10 V for a video transmitter with an on/off switch.
 - USB-C, an AT7456E OSD chip and a W25Q128 flash chip.
-- Made for JLCPCB assembly: 216 footprints, 469 vias, 151 fitted parts on 67 BOM lines, each with an LCSC number. The stack-up is JLCPCB's default 8-layer 1.6 mm build, with no impedance-controlled nets.
+- Made for JLCPCB assembly: 216 footprints, 470 vias (469 in the reports, see the DC-2 note below), 151 fitted parts on 67 BOM lines, each with an LCSC number. The stack-up is JLCPCB's default 8-layer 1.6 mm build, with no impedance-controlled nets.
 
 | Top | Bottom |
 |---|---|
@@ -28,7 +28,7 @@ A 36 x 36 mm, 8-layer flight controller built around an STM32H743, designed in K
 | USB hot-plug peak at the mux input (simulated, 1,260 corners) | 9.04 V to 5.05 V, limit 6.0 V |
 | Fast-net track with no ground copper above or below (23 nets) | 93.2 mm to 48.4 mm |
 | 5 V converter temperature, typical FPV load, still air, 25 C ambient | 93.1 C to 91.5 C |
-| Still open | DC-2: the 10 V transmitter path still has single vias carrying the full load |
+| DC-2 (10 V transmitter path, single vias) | Open in the reports. Fixed by hand afterwards with one extra via in the board file; not re-verified (see below) |
 
 The typical FPV load in the thermal model is 3.14 W. The 5 V converter runs 1.6 to 2.4 K cooler in Rev B and the 10 V inductor 2 K warmer at typical load (10 K at the design maximum). No thermal verdict changes.
 
@@ -77,8 +77,8 @@ Rev B is Rev A with the analysis findings worked in as far as possible without m
 | Fast-net track with no ground copper above or below | 93.2 mm | 48.4 mm |
 | 5 V converter temperature, typical FPV, still air | 93.1 C | 91.5 C |
 | Parts out of stock (converters, barometer, small parts) | yes | replaced by stocked parts |
-| Footprints / vias / fitted parts | 212 / 449 / 147 | 216 / 469 / 151 |
-| 10 V transmitter path (DC-2), single vias | open | still open |
+| Footprints / vias / fitted parts | 212 / 449 / 147 | 216 / 470 / 151 (reports: 469) |
+| 10 V transmitter path (DC-2), single vias | open | open in the reports; one via added by hand afterwards, not re-verified |
 
 Temperatures are calculated at 25 C ambient. Nothing has been measured. The MCU itself must be bought or consigned.
 
@@ -109,7 +109,7 @@ Temperatures are calculated at 25 C ambient. Nothing has been measured. The MCU 
 ## What is still open
 
 - **Not built:** the Rev B change report includes a bring-up plan with the ratings to use until the board has been measured.
-- **DC-2:** the 10 V transmitter path still has single vias carrying the full load. Fixing it needs a part to move, so it is a Rev C job.
+- **DC-2, changed after the reports:** the reports and `analysis/REV_B_CHANGES.md` list the 10 V transmitter path as still open, with single vias carrying the full load. After they were written I added one more via on that path by hand, so the board file has 470 vias instead of the reported 469. It has not been re-checked: DRC, the current per via and `fc_check.py` have not been re-run on it, and the PDF reports still say DC-2 is open. I will inspect it on the real board. Treat DC-2 as addressed but unverified.
 - **Accepted compromises:** 6.43 mm of SPI2_MISO stays on In4. The longer SPI routes and the 30 removed pour islands are listed as open decisions in the report.
 
 ## What is in the repository

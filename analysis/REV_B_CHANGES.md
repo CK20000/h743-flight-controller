@@ -245,3 +245,8 @@ One pass through the design, least disruptive first. Stop after any step and the
 - `analysis/results/revb_checks.json` (via in pad, inductors, vias, transients; `tools/a13_revb_checks.py`), `revb_verify.json`, `revb_room.json`, `revb_usb.json` (`tools/a14_revb_verify.py`), `revb_thermal.json` (`tools/a17_revb_thermal.py`), `revb_stock.json`, `revb_alternatives.json` (`tools/a16_stock_lookup.py`).
 - `analysis/figures/revb_room.png`. Search results kept as text in `analysis/reference/revb/`. Hand checks: `analysis/tests/test_revb.py` (8 cases).
 - `analysis/results/findings_raw.json`: the findings with the verification added (`tools/a19_findings_revb.py`); the state before is in `findings_raw_before_revb.json`.
+
+
+## Note, 6 Dec 2026: DC-2 changed by hand after this report
+
+After the Rev B reports were written, one extra via was added by hand on the 10 V transmitter path (net 10V_RAW) in `hardware/H743_FC.kicad_pcb`. The board file now has 470 vias; every figure in this report and in the PDFs uses 469. DC-2 above is therefore addressed but unverified: DRC, the current per via and `tools/fc_check.py` have not been re-run on the changed board, and no part was moved. To be inspected on the real board. The PDF reports in `docs/reports/` were not changed.
